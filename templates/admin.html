@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head><title>Admin - ClinicBooker</title></head>
+<body>
+<h1>All appointments</h1>
+<p><a href="/">Back</a></p>
+{% for a in appointments %}
+  <h3>{{ a.username }} with {{ a.doctor }}</h3>
+  <!-- VULNERABILITY: stored XSS - reason rendered without escaping -->
+  <p>Reason: {{ a.reason|safe }}</p>
+  <hr>
+{% else %}
+  <p>No appointments yet.</p>
+{% endfor %}
+</body>
+</html>

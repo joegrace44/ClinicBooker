@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head><title>My appointments - ClinicBooker</title></head>
+<body>
+<h1>My appointments</h1>
+<p><a href="/">Back</a></p>
+<p id="filter"></p>
+
+{% for a in appointments %}
+  <p class="appt" data-doctor="{{ a.doctor }}">
+    <a href="/appointment/{{ a.id }}">Appointment {{ a.id }}</a> with {{ a.doctor }}
+  </p>
+{% else %}
+  <p>No appointments yet.</p>
+{% endfor %}
+
+<script>
+  // Filter by doctor from the URL, e.g. /appointments#Dr Mary Byrne
+  var doctor = decodeURIComponent(location.hash.slice(1));
+  if (doctor) {
+    // VULNERABILITY: DOM-based XSS - URL text written into the page with innerHTML
+    document.getElementById("filter").innerHTML = "Showing appointments with: " + doctor;
+    document.querySelectorAll(".appt").forEach(function (p) {
+      p.style.display = p.dataset.doctor === doctor ? "" : "none";
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head><title>ClinicBooker</title></head>
+<body>
+<h1>ClinicBooker</h1>
+<p>Logged in as {{ session.username }} |
+  <a href="/appointments">My appointments</a> |
+  {% if session.role == 'admin' %}<a href="/admin">Admin</a> |{% endif %}
+  <a href="/logout">Log out</a></p>
+
+<form method="get">
+  Search doctors: <input name="q" value="{{ q }}">
+  <button>Search</button> <a href="/">Clear search</a>
+</form>
+
+{% if q %}
+  <!-- VULNERABILITY: reflected XSS - search term rendered without escaping -->
+  <p>Results for: {{ q|safe }}</p>
+{% endif %}
+
+{% for d in doctors %}
+  <h3>{{ d.name }} ({{ d.specialty }})</h3>
+  <form method="post" action="/book">
+    <input type="hidden" name="doctor_id" value="{{ d.id }}">
+    Reason: <input name="reason">
+    <button>Book</button>
+  </form>
+  <hr>
+{% else %}
+  <p>No doctors found.</p>
+{% endfor %}
+</body>
+</html>
