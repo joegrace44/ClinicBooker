@@ -30,7 +30,7 @@ def page(base_url):
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=os.environ.get("BROWSER_PATH"))
         pg = browser.new_page(base_url=base_url)
-        pg.dialogs = []   # records any alert() pop-ups as proof that injected script ran
+        pg.dialogs = []   # records any alert() pop-ups (proof that injected script ran)
         pg.on("dialog", lambda d: (pg.dialogs.append(d.message), d.dismiss()))
         yield pg
         browser.close()
@@ -58,7 +58,7 @@ def test_b01_register_search_and_book(page):
     assert "Dr Mary Byrne" in page.content()
     page.fill("input[name=reason]", "Check-up")
     page.click("form[action='/book'] button")
-    assert "Dr Mary Byrne" in page.content()      
+    assert "Dr Mary Byrne" in page.content()      # now on My appointments
 
 
 def test_b02_reflected_xss_does_not_run(page):
