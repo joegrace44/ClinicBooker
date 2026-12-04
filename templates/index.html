@@ -13,9 +13,10 @@
   <button>Search</button> <a href="/">Clear search</a>
 </form>
 
+{% if error %}<p>{{ error }}</p>{% endif %}
 {% if q %}
-  <!-- VULNERABILITY: reflected XSS - search term rendered without escaping -->
-  <p>Results for: {{ q|safe }}</p>
+  <!-- FIX: Jinja escapes the search term automatically (no |safe) -->
+  <p>Results for: {{ q }}</p>
 {% endif %}
 
 {% for d in doctors %}

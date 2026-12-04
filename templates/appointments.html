@@ -14,16 +14,7 @@
   <p>No appointments yet.</p>
 {% endfor %}
 
-<script>
-  // Filter by doctor from the URL, e.g. /appointments#Dr Mary Byrne
-  var doctor = decodeURIComponent(location.hash.slice(1));
-  if (doctor) {
-    // VULNERABILITY: DOM-based XSS - URL text written into the page with innerHTML
-    document.getElementById("filter").innerHTML = "Showing appointments with: " + doctor;
-    document.querySelectorAll(".appt").forEach(function (p) {
-      p.style.display = p.dataset.doctor === doctor ? "" : "none";
-    });
-  }
-</script>
+<!-- FIX: script moved to its own file so the CSP can block inline scripts -->
+<script src="/static/filter.js"></script>
 </body>
 </html>
