@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head><title>ClinicBooker</title></head>
 <body>
+<main>
 <h1>ClinicBooker</h1>
 <p>Logged in as {{ session.username }} |
   <a href="/appointments">My appointments</a> |
@@ -9,7 +10,7 @@
   <a href="/logout">Log out</a></p>
 
 <form method="get">
-  Search doctors: <input name="q" value="{{ q }}">
+  <label for="q">Search doctors:</label> <input id="q" name="q" value="{{ q }}">
   <button>Search</button> <a href="/">Clear search</a>
 </form>
 
@@ -20,15 +21,16 @@
 {% endif %}
 
 {% for d in doctors %}
-  <h3>{{ d.name }} ({{ d.specialty }})</h3>
+  <h2>{{ d.name }} ({{ d.specialty }})</h2>
   <form method="post" action="/book">
     <input type="hidden" name="doctor_id" value="{{ d.id }}">
-    Reason: <input name="reason">
+    <label for="reason-{{ d.id }}">Reason:</label> <input id="reason-{{ d.id }}" name="reason">
     <button>Book</button>
   </form>
   <hr>
 {% else %}
   <p>No doctors found.</p>
 {% endfor %}
+</main>
 </body>
 </html>

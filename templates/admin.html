@@ -1,16 +1,18 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head><title>Admin - ClinicBooker</title></head>
 <body>
+<main>
 <h1>All appointments</h1>
 <p><a href="/">Back</a></p>
 {% for a in appointments %}
-  <h3>{{ a.username }} with {{ a.doctor }}</h3>
+  <h2>{{ a.username }} with {{ a.doctor }}</h2>
   <!-- FIX: reason is escaped automatically (no |safe) -->
   <p>Reason: {{ a.reason }}</p>
   <hr>
 {% else %}
   <p>No appointments yet.</p>
 {% endfor %}
+</main>
 </body>
 </html>
